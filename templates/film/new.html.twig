@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un film{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="mb-3">
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-cinema" title="Retour au dashboard admin">
+                    🏠 Dashboard
+                </a>
+            </div>
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-dark text-white rounded-top-4">
+                    🎬 <strong>Créer un nouveau film</strong>
+                </div>
+
+                <div class="card-body p-4">
+
+                    {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            {{ form_label(form.titre, 'Titre', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.titre, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <div class="col-md-6">
+                            {{ form_label(form.genre, 'Genre') }}
+                            {{ form_widget(form.genre, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <div class="col-12">
+                            {{ form_label(form.description, 'Description') }}
+                            {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+                        </div>
+
+                        <div class="col-md-4">
+                            {{ form_label(form.duree, 'Durée (min)') }}
+                            {{ form_widget(form.duree, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <div class="col-md-8">
+                            {{ form_label(form.acteurs, 'Acteurs') }}
+                            {{ form_widget(form.acteurs, {
+                                'attr': {
+                                    'class': 'form-select',
+                                    'size': 4
+                                }
+                            }) }}
+                            <small class="text-muted">Maintenez CTRL pour sélection multiple</small>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">🎞 Affiche du film</label>
+                            {{ form_widget(form.photoFile, {
+                                'attr': {
+                                    'class': 'form-control'
+                                }
+                            }) }}
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ path('app_film_index') }}" class="btn btn-outline-secondary">
+                            ⬅ Retour
+                        </a>
+
+                        <button class="btn btn-success px-4">
+                            💾 Enregistrer
+                        </button>
+                    </div>
+
+                    {{ form_end(form) }}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

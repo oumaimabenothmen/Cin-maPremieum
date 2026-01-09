@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paiement - {{ reservation.seance.film.titre }}{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-dark text-white rounded-top-4">
+                    <h3 class="mb-0">💳 Paiement de la réservation</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <!-- Informations de la réservation -->
+                    <div class="mb-4 p-3" style="background: linear-gradient(135deg, var(--cinema-gray) 0%, var(--cinema-dark) 100%); border-radius: 10px;">
+                        <h5 class="mb-3" style="color: var(--cinema-gold);">📋 Détails de la réservation</h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <strong>Film :</strong> {{ reservation.seance.film.titre }}
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <strong>Date séance :</strong> {{ reservation.seance.dateDebut|date('d/m/Y H:i') }}
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <strong>Salle :</strong> {{ reservation.seance.salle.nom }}
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <strong>Nombre de places :</strong> {{ reservation.nbrPlaces }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Montant à payer -->
+                    <div class="text-center mb-4 p-4" style="background: linear-gradient(135deg, rgba(211, 47, 47, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%); border-radius: 10px; border: 2px solid var(--cinema-red);">
+                        <h2 class="mb-2" style="color: var(--cinema-gold);">Montant total</h2>
+                        <h1 class="fw-bold" style="color: var(--cinema-red); font-size: 3rem;">{{ montant|number_format(2, ',', ' ') }} €</h1>
+                        <small class="text-muted">({{ reservation.nbrPlaces }} place(s) × 10,00 €)</small>
+                    </div>
+
+                    <!-- Formulaire de paiement -->
+                    <form method="post">
+                        <div class="mb-4">
+                            <label class="form-label" style="color: white; font-weight: 500; font-size: 1.1rem;">Méthode de paiement</label>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="card h-100" style="cursor: pointer; border: 2px solid transparent; transition: all 0.3s ease;" onclick="selectPayment('CARTE')">
+                                        <div class="card-body text-center">
+                                            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💳</div>
+                                            <input type="radio" name="methodePaiement" value="CARTE" id="carte" class="form-check-input" required>
+                                            <label for="carte" class="form-check-label ms-2" style="cursor: pointer;">
+                                                <strong>Carte bancaire</strong>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="card h-100" style="cursor: pointer; border: 2px solid transparent; transition: all 0.3s ease;" onclick="selectPayment('ESPECES')">
+                                        <div class="card-body text-center">
+                                            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💵</div>
+                                            <input type="radio" name="methodePaiement" value="ESPECES" id="especes" class="form-check-input" required>
+                                            <label for="especes" class="form-check-label ms-2" style="cursor: pointer;">
+                                                <strong>Espèces</strong>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="card h-100" style="cursor: pointer; border: 2px solid transparent; transition: all 0.3s ease;" onclick="selectPayment('CHEQUE')">
+                                        <div class="card-body text-center">
+                                            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📝</div>
+                                            <input type="radio" name="methodePaiement" value="CHEQUE" id="cheque" class="form-check-input" required>
+                                            <label for="cheque" class="form-check-label ms-2" style="cursor: pointer;">
+                                                <strong>Chèque</strong>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ path('app_reservation_index') }}" class="btn btn-outline-secondary">
+                                ⬅ Annuler
+                            </a>
+                            <button type="submit" class="btn btn-cinema btn-lg px-5">
+                                💳 Payer maintenant
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function selectPayment(method) {
+    document.getElementById(method.toLowerCase()).checked = true;
+    // Ajouter un effet visuel
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.border = '2px solid transparent';
+    });
+    event.currentTarget.style.border = '2px solid var(--cinema-red)';
+}
+</script>
+{% endblock %}

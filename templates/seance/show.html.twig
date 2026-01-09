@@ -1,0 +1,107 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la séance{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">🎥 Détails de la séance</h2>
+
+        <div class="d-flex gap-2">
+            <a href="{{ path('app_seance_edit', {'id': seance.id}) }}"
+               class="btn btn-warning">
+                ✏️ Modifier
+            </a>
+
+            <a href="{{ path('app_seance_index') }}"
+               class="btn btn-secondary">
+                ⬅ Retour
+            </a>
+        </div>
+    </div>
+
+    {% set restantes = seance.nbrePlacesDisponible - seance.nbreReservations %}
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+
+            <div class="row g-4">
+
+                <!-- Film -->
+                <div class="col-md-6">
+                    <h6 class="text-muted">🎬 Film</h6>
+                    <p class="fw-semibold fs-5">
+                        {{ seance.film.titre }}
+                    </p>
+                </div>
+
+                <!-- Salle -->
+                <div class="col-md-6">
+                    <h6 class="text-muted">🏛 Salle</h6>
+                    <p class="fw-semibold fs-5">
+                        {{ seance.salle.nom }}
+                    </p>
+                </div>
+
+                <!-- Dates -->
+                <div class="col-md-6">
+                    <h6 class="text-muted">🕒 Début</h6>
+                    <p>{{ seance.dateDebut|date('d/m/Y H:i') }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">⏰ Fin</h6>
+                    <p>{{ seance.dateFin|date('H:i') }}</p>
+                </div>
+
+                <!-- Places -->
+                <div class="col-md-4">
+                    <h6 class="text-muted">🎟 Places totales</h6>
+                    <p class="fs-5 fw-bold">
+                        {{ seance.nbrePlacesDisponible }}
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 class="text-muted">✅ Réservations confirmées</h6>
+                    <p class="fs-5 fw-bold">
+                        {{ seance.nbreReservations }}
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 class="text-muted">📊 Disponibilité</h6>
+                    {% if restantes > 0 %}
+                        <span class="badge bg-success fs-6">
+                            Disponible ({{ restantes }})
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger fs-6">
+                            Complet
+                        </span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SUPPRESSION -->
+    <div class="mt-4">
+        <form method="post"
+              action="{{ path('app_seance_delete', {'id': seance.id}) }}"
+              onsubmit="return confirm('Confirmer la suppression ?');">
+
+            <input type="hidden" name="_token"
+                   value="{{ csrf_token('delete' ~ seance.id) }}">
+
+            <button class="btn btn-outline-danger">
+                🗑 Supprimer la séance
+            </button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

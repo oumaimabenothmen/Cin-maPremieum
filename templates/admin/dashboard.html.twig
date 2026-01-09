@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="{{ path('app_home') }}" class="btn btn-outline-cinema" title="Retour à la page principale">
+            🏠 Accueil
+        </a>
+        <h2 class="mb-0 text-center flex-grow-1"> Espace Administrateur</h2>
+        <div style="width: 140px;"></div> {# Spacer pour centrer le titre #}
+    </div>
+
+    <div class="list-group shadow">
+
+        <!-- FILMS -->
+        <a href="{{ path('app_film_index') }}"
+           class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            🎬 <strong>Gérer les films</strong>
+        </a>
+
+        <!-- SEANCES -->
+        <a href="{{ path('app_seance_index') }}"
+           class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            ⏰ <strong>Gérer les séances</strong>
+        </a>
+
+        <!-- ACTEURS -->
+        <a href="{{ path('app_acteur_index') }}"
+           class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            🎭 <strong>Gérer les acteurs</strong>
+        </a>
+
+        <a href="{{ path('admin_salle_index') }}" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+            🏢 <strong>Gérer les salles</strong>
+        </a>
+
+
+        <!-- RESERVATIONS -->
+        <a href="{{ path('admin_reservation_index') }}"
+   class="list-group-item list-group-item-action">
+   📋 Voir les réservations
+</a>
+
+
+    </div>
+
+</div>
+{% endblock %}

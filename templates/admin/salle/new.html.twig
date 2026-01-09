@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une salle{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-cinema" title="Retour au dashboard admin">
+                🏠 Dashboard
+            </a>
+            <h2 class="mb-0">➕ Ajouter une salle</h2>
+        </div>
+    </div>
+
+    <form method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">Nom de la salle</label>
+            <input type="text" name="nom" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Capacité</label>
+            <input type="number" name="capacite" class="form-control" required>
+        </div>
+
+        <button class="btn btn-success">💾 Enregistrer</button>
+        <a href="{{ path('admin_salle_index') }}" class="btn btn-secondary">Retour</a>
+    </form>
+</div>
+{% endblock %}

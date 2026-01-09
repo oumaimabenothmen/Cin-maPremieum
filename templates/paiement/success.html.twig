@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paiement réussi{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4" style="border: 3px solid var(--cinema-gold) !important;">
+                <div class="card-header bg-dark text-white rounded-top-4 text-center py-4">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                    <h2 class="mb-0" style="color: var(--cinema-gold);">Paiement réussi !</h2>
+                </div>
+
+                <div class="card-body p-5 text-center">
+                    <div class="mb-4 p-4" style="background: linear-gradient(135deg, rgba(211, 47, 47, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%); border-radius: 15px; border: 2px solid var(--cinema-red);">
+                        <h3 class="mb-3" style="color: var(--cinema-gold);">🎟️ Votre numéro de ticket</h3>
+                        <h1 class="fw-bold mb-3" style="color: var(--cinema-red); font-size: 3rem; letter-spacing: 3px;">
+                            {{ reservation.numeroTicket }}
+                        </h1>
+                        <p class="text-muted mb-0">Conservez ce numéro pour votre séance</p>
+                    </div>
+
+                    <div class="row text-start mb-4">
+                        <div class="col-md-6 mb-3">
+                            <strong style="color: var(--cinema-gold);">Film :</strong>
+                            <p class="mb-0">{{ reservation.seance.film.titre }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong style="color: var(--cinema-gold);">Date séance :</strong>
+                            <p class="mb-0">{{ reservation.seance.dateDebut|date('d/m/Y à H:i') }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong style="color: var(--cinema-gold);">Salle :</strong>
+                            <p class="mb-0">{{ reservation.seance.salle.nom }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong style="color: var(--cinema-gold);">Nombre de places :</strong>
+                            <p class="mb-0">{{ reservation.nbrPlaces }} place(s)</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong style="color: var(--cinema-gold);">Montant payé :</strong>
+                            <p class="mb-0 fw-bold" style="color: var(--cinema-red);">
+                                {{ reservation.paiement.montant|number_format(2, ',', ' ') }} €
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong style="color: var(--cinema-gold);">Méthode de paiement :</strong>
+                            <p class="mb-0">
+                                {% if reservation.paiement.methodePaiement == 'CARTE' %}
+                                    💳 Carte bancaire
+                                {% elseif reservation.paiement.methodePaiement == 'ESPECES' %}
+                                    💵 Espèces
+                                {% elseif reservation.paiement.methodePaiement == 'CHEQUE' %}
+                                    📝 Chèque
+                                {% else %}
+                                    {{ reservation.paiement.methodePaiement }}
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info" style="background: rgba(211, 47, 47, 0.1); border: 1px solid var(--cinema-red); color: white;">
+                        <strong>📧</strong> Un email de confirmation avec votre ticket vous a été envoyé.
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <a href="{{ path('app_reservation_index') }}" class="btn btn-outline-cinema">
+                            📋 Mes réservations
+                        </a>
+                        <a href="{{ path('app_home') }}" class="btn btn-cinema">
+                            🏠 Retour à l'accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

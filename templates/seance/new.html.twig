@@ -1,0 +1,116 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une séance{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <div class="mb-3">
+        <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-cinema" title="Retour au dashboard admin">
+            🏠 Dashboard
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white d-flex align-items-center">
+                    🎥 <span class="ms-2">Créer une nouvelle séance</span>
+                </div>
+
+                <div class="card-body">
+                    {{ form_start(form) }}
+
+                    <div class="row g-4">
+
+                        <!-- Date début -->
+                        <div class="col-md-6">
+                            {{ form_label(form.dateDebut) }}
+                            {{ form_widget(form.dateDebut, {
+                                attr: { class: 'form-control' }
+                            }) }}
+                        </div>
+
+                        <!-- Date fin -->
+                        <div class="col-md-6">
+                            {{ form_label(form.dateFin) }}
+                            {{ form_widget(form.dateFin, {
+                                attr: { class: 'form-control' }
+                            }) }}
+                        </div>
+
+                        <!-- Film -->
+                        <div class="col-md-6">
+                            {{ form_label(form.film) }}
+                            {{ form_widget(form.film, {
+                                attr: { class: 'form-select' }
+                            }) }}
+                        </div>
+
+                        <!-- Salle -->
+                        <div class="col-md-6">
+                            {{ form_label(form.salle) }}
+                            {{ form_widget(form.salle, {
+                                attr: {
+                                    class: 'form-select',
+                                    id: 'salle_select'
+                                }
+                            }) }}
+                        </div>
+
+                        <!-- Places (auto depuis capacité salle) -->
+                        <div class="col-md-6">
+                            {{ form_label(form.nbrePlacesDisponible) }}
+                            {{ form_widget(form.nbrePlacesDisponible, {
+                                attr: {
+                                    class: 'form-control',
+                                    readonly: true,
+                                    id: 'places_input'
+                                }
+                            }) }}
+                            <small class="text-muted">
+                                Ce champ est rempli automatiquement selon la capacité de la salle
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <a href="{{ path('app_seance_index') }}" class="btn btn-secondary">
+                            ⬅ Retour
+                        </a>
+
+                        <button class="btn btn-success px-4">
+                            💾 Enregistrer
+                        </button>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{# 🔥 SCRIPT AUTO-CAPACITÉ #}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const salleSelect = document.getElementById('salle_select');
+        const placesInput = document.getElementById('places_input');
+
+        salleSelect.addEventListener('change', function () {
+            const selectedOption = this.options[this.selectedIndex];
+            const capacite = selectedOption.dataset.capacite;
+
+            if (capacite) {
+                placesInput.value = capacite;
+            } else {
+                placesInput.value = '';
+            }
+        });
+    });
+</script>
+{% endblock %}

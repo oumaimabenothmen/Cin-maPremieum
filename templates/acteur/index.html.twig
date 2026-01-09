@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des acteurs{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-cinema" title="Retour au dashboard admin">
+                🏠 Dashboard
+            </a>
+            <h2 class="fw-bold mb-0">
+                🎭 Gestion des acteurs
+            </h2>
+        </div>
+
+        <a href="{{ path('app_acteur_new') }}" class="btn btn-success">
+            ➕ Ajouter un acteur
+        </a>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card shadow-lg border-0">
+        <div class="card-body p-0">
+
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for acteur in acteurs %}
+                    <tr>
+                        <td class="fw-bold">{{ acteur.id }}</td>
+                        <td class="fw-semibold">{{ acteur.nom }}</td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm">
+                                <a href="{{ path('app_acteur_show', {'id': acteur.id}) }}"
+                                   class="btn btn-outline-primary">
+                                    👁 Voir
+                                </a>
+
+                                <a href="{{ path('app_acteur_edit', {'id': acteur.id}) }}"
+                                   class="btn btn-outline-warning">
+                                    ✏️ Modifier
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center py-4 text-muted">
+                            Aucun acteur trouvé 🎭
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

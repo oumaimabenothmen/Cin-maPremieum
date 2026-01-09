@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil | Cinéma Premium{% endblock %}
+
+{% block body %}
+
+{# ===== HERO SECTION ===== #}
+{% if films|length > 0 %}
+    {% set featuredFilm = films|first %}
+    <div class="hero-cinema" style="background-image: url('{% if featuredFilm.photos|length > 0 %}{{ asset('uploads/' ~ featuredFilm.photos|first.imagePath) }}{% else %}https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1920{% endif %}');">
+        <div class="hero-content">
+            <h1>{{ featuredFilm.titre }}</h1>
+            <p class="meta">
+                {{ featuredFilm.genre }} • {{ featuredFilm.duree }} min
+            </p>
+            <p class="description">
+                {{ featuredFilm.description|length > 200 ? featuredFilm.description|slice(0, 200) ~ '...' : featuredFilm.description }}
+            </p>
+            <a href="{{ path('app_film_show', { id: featuredFilm.id }) }}" class="btn btn-cinema btn-lg">
+                Réserver maintenant
+            </a>
+        </div>
+    </div>
+{% endif %}
+
+{# ===== FILMS EN VEDETTE ===== #}
+<div class="container my-5 py-5">
+    <h2 class="section-title">À l'affiche</h2>
+
+    <div class="row g-4">
+        {% for film in films %}
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="film-card">
+                    {% if film.photos|length > 0 %}
+                        <img
+                            src="{{ asset('uploads/' ~ film.photos|first.imagePath) }}"
+                            alt="{{ film.titre }}"
+                            style="width: 100%; height: 400px; object-fit: cover;"
+                        >
+                    {% else %}
+                        <div style="width: 100%; height: 400px; background: linear-gradient(135deg, var(--cinema-gray) 0%, var(--cinema-dark) 100%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); font-size: 3rem;">
+                            🎬
+                        </div>
+                    {% endif %}
+
+                    <div class="film-card-body">
+                        <h5 class="film-card-title">{{ film.titre }}</h5>
+                        <p class="text-muted small mb-3">
+                            {{ film.genre }} • {{ film.duree }} min
+                        </p>
+                        <a href="{{ path('app_film_show', { id: film.id }) }}"
+                           class="btn btn-cinema w-100">
+                            Voir les séances
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <h3 style="color: rgba(255,255,255,0.5);">Aucun film à l'affiche pour le moment</h3>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{# ===== SECTION EXPÉRIENCE ===== #}
+<div class="container my-5 py-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎭</div>
+            <h4 style="color: var(--cinema-gold); font-weight: 700; margin-bottom: 1rem;">Expérience Premium</h4>
+            <p style="color: rgba(255,255,255,0.7);">Salles équipées des dernières technologies</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎟️</div>
+            <h4 style="color: var(--cinema-gold); font-weight: 700; margin-bottom: 1rem;">Réservation Facile</h4>
+            <p style="color: rgba(255,255,255,0.7);">Réservez vos places en quelques clics</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">⭐</div>
+            <h4 style="color: var(--cinema-gold); font-weight: 700; margin-bottom: 1rem;">Films d'Exception</h4>
+            <p style="color: rgba(255,255,255,0.7);">Une sélection des meilleurs films</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

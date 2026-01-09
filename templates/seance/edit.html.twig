@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la séance{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <div class="mb-3">
+        <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-cinema" title="Retour au dashboard admin">
+            🏠 Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-dark text-white d-flex align-items-center">
+            🎬 <span class="ms-2">Modifier la séance</span>
+        </div>
+
+        <div class="card-body">
+            {{ form_start(form) }}
+
+            <div class="row g-4">
+
+                <!-- Dates -->
+                <div class="col-md-6">
+                    {{ form_label(form.dateDebut, 'Date de début') }}
+                    {{ form_widget(form.dateDebut, { attr: { class: 'form-control' } }) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_label(form.dateFin, 'Date de fin') }}
+                    {{ form_widget(form.dateFin, { attr: { class: 'form-control' } }) }}
+                </div>
+
+                <!-- Film -->
+                <div class="col-md-6">
+                    {{ form_label(form.film, 'Film') }}
+                    {{ form_widget(form.film, { attr: { class: 'form-select' } }) }}
+                </div>
+
+                <!-- Salle -->
+                <div class="col-md-6">
+                    {{ form_label(form.salle, 'Salle') }}
+                    {{ form_widget(form.salle, { attr: { class: 'form-select' } }) }}
+                </div>
+
+                <!-- Places -->
+                <div class="col-md-6">
+                    {{ form_label(form.nbrePlacesDisponible, 'Places ') }}
+                    {{ form_widget(form.nbrePlacesDisponible, { attr: { class: 'form-control' } }) }}
+                </div>
+
+                <!-- Réservations confirmées (LECTURE SEULE) -->
+                <div class="col-md-6">
+                    <label class="form-label">Réservations confirmées</label>
+                    <input
+                        type="text"
+                        class="form-control bg-light"
+                        value="{{ confirmedCount }}"
+                        readonly
+                    >
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{{ path('app_seance_index') }}" class="btn btn-secondary">
+                    ⬅ Retour
+                </a>
+
+                <button class="btn btn-success">
+                    💾 Enregistrer
+                </button>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+    <!-- SUPPRESSION -->
+    <div class="text-end mt-3">
+        <form method="post"
+              action="{{ path('app_seance_delete', { id: seance.id }) }}"
+              onsubmit="return confirm('Confirmer la suppression ?');">
+
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ seance.id) }}">
+
+            <button class="btn btn-danger">
+                🗑 Supprimer la séance
+            </button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

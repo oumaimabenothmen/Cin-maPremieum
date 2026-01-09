@@ -1,0 +1,27 @@
+{{ form_start(form, {'attr': {'class': 'row g-3'}}) }}
+
+    <div class="col-md-12">
+        {{ form_label(form.nom, 'Nom de l\'acteur', {'label_attr': {'class': 'form-label', 'style': 'color: white; font-weight: 500;'}}) }}
+        {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.nom) }}
+    </div>
+
+    <div class="col-md-12">
+        {{ form_label(form.films, 'Films', {'label_attr': {'class': 'form-label', 'style': 'color: white; font-weight: 500;'}}) }}
+        {{ form_widget(form.films, {
+            'attr': {
+                'class': 'form-select',
+                'size': 5
+            }
+        }) }}
+        <small class="text-muted">Maintenez CTRL pour sélection multiple</small>
+        {{ form_errors(form.films) }}
+    </div>
+
+    <div class="col-12 mt-4">
+        <button class="btn btn-cinema px-4">
+            💾 {{ button_label|default('Enregistrer') }}
+        </button>
+    </div>
+
+{{ form_end(form) }}

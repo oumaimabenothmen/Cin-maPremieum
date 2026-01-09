@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes réservations{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Mes réservations</h2>
+        <a href="{{ path('app_paiement_index') }}" class="btn btn-outline-cinema">
+            💳 Mes paiements
+        </a>
+    </div>
+
+    <table class="table table-striped mt-3">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Affiche</th>
+            <th>Film</th>
+            <th>Séance</th>
+            <th>Date réservation</th>
+            <th>Places</th>
+            <th>Ticket</th>
+            <th>Statut</th>
+            <th>Paiement</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for reservation in reservations %}
+            <tr>
+                <td>{{ reservation.id }}</td>
+
+                <td>
+                    {% if reservation.seance.film.photos|length > 0 %}
+                        <img src="{{ asset('uploads/' ~ reservation.seance.film.photos[0].imagePath) }}"
+                             style="width:70px;border-radius:6px;">
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+
+                <td>{{ reservation.seance.film.titre }}</td>
+
+                <td>{{ reservation.seance.dateDebut|date('d/m/Y H:i') }}</td>
+
+                <td>{{ reservation.dateReservation|date('d/m/Y H:i') }}</td>
+
+                <td>{{ reservation.nbrPlaces }}</td>
+
+                <td>
+                    {% if reservation.statut == 'CONFIRMÉE' %}
+                        {{ reservation.numeroTicket }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+
+               <td>
+   {% if reservation.statut == 'CONFIRMÉE' %}
+    <span class="badge bg-success">CONFIRMÉE</span>
+{% elseif reservation.statut == 'EN ATTENTE' %}
+    <span class="badge bg-warning text-dark">EN ATTENTE</span>
+{% elseif reservation.statut == 'ANNULÉE' %}
+    <span class="badge bg-danger">ANNULÉE</span>
+{% else %}
+    <span class="badge bg-secondary">INCONNU</span>
+{% endif %}
+
+</td>
+
+                <td>
+                    {% if reservation.paiement %}
+                        {% if reservation.paiement.statut == 'PAYE' %}
+                            <span class="badge bg-success">✅ Payé</span>
+                            <br><small class="text-muted">{{ reservation.paiement.montant|number_format(2, ',', ' ') }} €</small>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">⏳ En attente</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="badge bg-secondary">Non payé</span>
+                    {% endif %}
+                </td>
+
+
+                <td>
+                    <a class="btn btn-info btn-sm"
+                       href="{{ path('app_reservation_show', {id: reservation.id}) }}">
+                        Voir
+                    </a>
+
+                    {% if reservation.statut == 'CONFIRMÉE' and (not reservation.paiement or reservation.paiement.statut != 'PAYE') %}
+                        <a href="{{ path('app_paiement_new', {id: reservation.id}) }}" class="btn btn-cinema btn-sm">
+                            💳 Payer
+                        </a>
+                    {% endif %}
+
+                    {% if reservation.statut == 'EN ATTENTE' %}
+                        <form method="post"
+                              action="{{ path('app_reservation_delete', {id: reservation.id}) }}"
+                              style="display:inline-block"
+                              onsubmit="return confirm('Confirmer l'annulation ?');">
+                            <input type="hidden" name="_token"
+                                   value="{{ csrf_token('delete' ~ reservation.id) }}">
+                            <button class="btn btn-danger btn-sm">
+                                Annuler
+                            </button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="10" class="text-center">Aucune réservation</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

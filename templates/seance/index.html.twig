@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des séances{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-cinema" title="Retour au dashboard admin">
+                🏠 Dashboard
+            </a>
+            <h2 class="fw-bold mb-0">🎬 Gestion des séances</h2>
+        </div>
+
+        <a href="{{ path('app_seance_new') }}" class="btn btn-success">
+            ➕ Nouvelle séance
+        </a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>#</th>
+                        <th>Film</th>
+                        <th>Salle</th>
+                        <th>Début</th>
+                        <th>Fin</th>
+                        <th>Places</th>
+                        <th>Réservées</th>
+                        <th>Disponibilité</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody class="text-center">
+                {% for seance in seances %}
+                    {% set restantes = seance.nbrePlacesDisponible - seance.nbreReservations %}
+
+                    <tr>
+                        <td>{{ seance.id }}</td>
+
+                        <td class="fw-semibold">
+                            {{ seance.film.titre }}
+                        </td>
+
+                        <td>
+                            {{ seance.salle.nom }}
+                        </td>
+
+                        <td>
+                            {{ seance.dateDebut|date('d/m/Y H:i') }}
+                        </td>
+
+                        <td>
+                            {{ seance.dateFin|date('H:i') }}
+                        </td>
+
+                        <td>
+                            {{ seance.nbrePlacesDisponible }}
+                        </td>
+
+                        <td>
+                            {{ seance.nbreReservations }}
+                        </td>
+
+                        <td>
+                            {% if restantes > 0 %}
+                                <span class="badge bg-success">
+                                    Disponible ({{ restantes }})
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger">
+                                    Complet
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="d-flex justify-content-center gap-2">
+                            <a href="{{ path('app_seance_show', {'id': seance.id}) }}"
+                               class="btn btn-sm btn-outline-primary">
+                                👁
+                            </a>
+
+                            <a href="{{ path('app_seance_edit', {'id': seance.id}) }}"
+                               class="btn btn-sm btn-outline-warning">
+                                ✏️
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="9" class="text-muted py-4">
+                            Aucune séance trouvée
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'acteur{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+
+    <div class="mb-3">
+        <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-cinema" title="Retour au dashboard admin">
+            🏠 Dashboard
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-dark text-white rounded-top-4">
+                    🎭 <strong>Modifier l'acteur</strong>
+                </div>
+
+                <div class="card-body p-4">
+                    {{ include('acteur/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+                    <div class="mt-3 d-flex justify-content-between">
+                        <a href="{{ path('app_acteur_index') }}" class="btn btn-outline-secondary">
+                            ⬅ Retour à la liste
+                        </a>
+
+                        {{ include('acteur/_delete_form.html.twig') }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

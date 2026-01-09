@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes paiements{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h2 class="section-title">💳 Mes paiements</h2>
+
+    <div class="card shadow-lg border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Film</th>
+                        <th>Date séance</th>
+                        <th>Places</th>
+                        <th>Montant</th>
+                        <th>Méthode</th>
+                        <th>Statut</th>
+                        <th>Date paiement</th>
+                        <th>Transaction</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                        {% if reservation.paiement %}
+                            <tr>
+                                <td>{{ reservation.id }}</td>
+                                <td class="fw-semibold">{{ reservation.seance.film.titre }}</td>
+                                <td>{{ reservation.seance.dateDebut|date('d/m/Y H:i') }}</td>
+                                <td class="text-center">{{ reservation.nbrPlaces }}</td>
+                                <td class="fw-bold" style="color: var(--cinema-gold);">
+                                    {{ reservation.paiement.montant|number_format(2, ',', ' ') }} €
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">
+                                        {% if reservation.paiement.methodePaiement == 'CARTE' %}
+                                            💳 Carte
+                                        {% elseif reservation.paiement.methodePaiement == 'ESPECES' %}
+                                            💵 Espèces
+                                        {% elseif reservation.paiement.methodePaiement == 'CHEQUE' %}
+                                            📝 Chèque
+                                        {% else %}
+                                            {{ reservation.paiement.methodePaiement }}
+                                        {% endif %}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if reservation.paiement.statut == 'PAYE' %}
+                                        <span class="badge bg-success">✅ Payé</span>
+                                    {% elseif reservation.paiement.statut == 'EN_ATTENTE' %}
+                                        <span class="badge bg-warning text-dark">⏳ En attente</span>
+                                    {% elseif reservation.paiement.statut == 'ECHOUE' %}
+                                        <span class="badge bg-danger">❌ Échoué</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ reservation.paiement.statut }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ reservation.paiement.datePaiement|date('d/m/Y H:i') }}</td>
+                                <td>
+                                    <small class="text-muted">{{ reservation.paiement.numeroTransaction }}</small>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    {% else %}
+                        <tr>
+                            <td colspan="9" class="text-center py-4 text-muted">
+                                Aucun paiement effectué
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ path('app_reservation_index') }}" class="btn btn-outline-cinema">
+            ⬅ Retour aux réservations
+        </a>
+    </div>
+</div>
+{% endblock %}
